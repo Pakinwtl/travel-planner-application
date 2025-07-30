@@ -1,4 +1,5 @@
 from pydantic import BaseModel, EmailStr, Field
+from uuid import UUID
 
 class UserBase(BaseModel):
     email: EmailStr = Field(..., description="The user's email address")
@@ -8,7 +9,7 @@ class UserCreate(UserBase):
     password: str = Field(..., min_length=8, description="The user's password")
 
 class UserOut(UserBase):
-    id: int = Field(..., description="The user's unique identifier")
+    id: UUID = Field(..., description="The user's unique identifier")
     username: str = Field(..., description="The user's username")
     
     class Config:
