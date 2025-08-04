@@ -12,6 +12,6 @@ class User(Base):
     username = Column(String, unique=True, index=True)
     email = Column(String, unique=True, index=True)
     hashed_password = Column(String)
-    trips = relationship("Trip", back_populates="owner", cascade="all, delete") ## Relationship to Trip model
+    trips = relationship("Trip", back_populates="owner", cascade="all, delete-orphan") ## Relationship to Trip model
 
 
